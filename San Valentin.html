@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para MyShey ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        body {
+            margin: 0; padding: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(-45deg, #0f2027, #203a43, #451e3e, #c94b4b, #2b5876);
+            background-size: 400% 400%;
+            animation: gradientBG 18s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden; color: #fff;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .floating-hearts {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            overflow: hidden; z-index: -1; pointer-events: none;
+        }
+        .heart-bg {
+            position: absolute; bottom: -10vh; color: rgba(255, 255, 255, 0.3);
+            animation: floatUp linear infinite; text-shadow: 0 0 5px rgba(255,255,255,0.6);
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- CONTENEDORES --- */
+        .glass-container {
+            width: 95%; max-width: 1200px;
+            height: 85vh;
+            display: flex; align-items: center; justify-content: space-between;
+            z-index: 10; position: relative;
+        }
+        
+        .panel { flex: 1; padding: 10px; display: flex; justify-content: center; align-items: center; }
+        
+        .text-box {
+            background: rgba(0, 0, 0, 0.25); 
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            padding: 40px; border-radius: 40px; 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3); 
+            width: 100%; max-width: 500px;
+        }
+
+        .typing-text { 
+            font-size: 1.4rem; line-height: 1.8; font-weight: 500; letter-spacing: 0.5px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .cursor { display: inline-block; width: 3px; height: 1.2em; background-color: #fff; animation: blink 1s infinite; box-shadow: 0 0 5px #fff; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* --- GIFS GIGANTES (PANTALLAS 1, 2, 3) --- */
+        .media-box img {
+            width: 100%; max-width: 550px; height: auto; 
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.4); 
+            border: 3px solid rgba(255,255,255,0.3);
+            transition: transform 0.5s;
+        }
+        
+        .layout-normal { flex-direction: row; }
+        .layout-reverse { flex-direction: row-reverse; }
+
+        /* --- CARRUSEL --- */
+        #carouselScreen {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6); backdrop-filter: blur(15px);
+            z-index: 15; display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .carousel-card {
+            background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px; padding: 20px; 
+            width: 95%; max-width: 800px; height: 85vh; max-height: 700px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5); 
+            text-align: center; position: relative;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+        }
+
+        .carousel-title {
+            font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: #fff;
+            margin: 0 0 15px 0; flex-shrink: 0;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+        }
+
+        .carousel-viewport {
+            width: 100%; flex-grow: 1; overflow: hidden; border-radius: 20px;
+            position: relative; background: rgba(0,0,0,0.3); box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            display: flex; align-items: center;
+        }
+        
+        .carousel-track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+        .carousel-slide { min-width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; padding: 10px; box-sizing: border-box; }
+        .carousel-slide img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.6)); }
+
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.6); color: white; border: none;
+            width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+            font-size: 1.5rem; transition: 0.3s; z-index: 20; border: 1px solid rgba(255,255,255,0.4);
+        }
+        .prev-btn { left: 15px; } .next-btn { right: 15px; }
+
+        .carousel-caption-container {
+            margin-top: 15px; background: rgba(0, 0, 0, 0.5); padding: 10px 20px;
+            border-radius: 15px; min-height: 60px; display: flex; align-items: center; justify-content: center;
+            width: 90%; border: 1px solid rgba(255,255,255,0.1); flex-shrink: 0;
+        }
+        .carousel-caption { font-size: 1.2rem; font-weight: 400; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.8); }
+        .carousel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 10px; flex-shrink: 0;}
+        .dot { width: 10px; height: 10px; background: rgba(255,255,255,0.4); border-radius: 50%; cursor: pointer; transition: 0.3s; }
+        .dot.active { background: #fff; transform: scale(1.4); }
+
+        .continue-btn {
+            margin-top: 20px; padding: 12px 45px;
+            background: linear-gradient(90deg, #ff758c 0%, #ff7eb3 100%);
+            color: white; border: none; border-radius: 50px; font-size: 1.1rem; 
+            cursor: pointer; font-weight: 600; letter-spacing: 1px; flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(255, 117, 140, 0.4);
+        }
+
+        /* --- PREGUNTA Y FINAL (MODIFICADO PARA ARREGLAR ERROR) --- */
+        .centered-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            z-index: 200; text-align: center; pointer-events: none; 
+        }
+        .active-overlay { pointer-events: all; }
+
+        .glass-card {
+            background: rgba(20, 20, 20, 0.6); backdrop-filter: blur(30px);
+            padding: 30px; border-radius: 40px; border: 1px solid rgba(255,255,255,0.3);
+            max-width: 90%; width: 500px; /* Un poco más angosto para celular */
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        h1 { 
+            font-family: 'Dancing Script', cursive; color: #fff; 
+            font-size: 3rem; margin-bottom: 15px; margin-top: 0;
+            text-shadow: 3px 3px 0px rgba(0,0,0,0.5);
+        }
+        
+        /* CORRECCIÓN DE IMAGEN EN LA PREGUNTA */
+        #questionScreen .media-box, #finalScreen .media-box {
+            width: 100%; display: flex; justify-content: center; margin-bottom: 20px;
+        }
+
+        #questionScreen img, #finalScreen img {
+            max-height: 250px; /* Límite de altura para que no tape botones */
+            width: auto;       /* El ancho se ajusta solo */
+            max-width: 100%;   /* Que no se salga del contenedor */
+            object-fit: contain; /* Mantiene la proporción */
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        
+        .buttons { display: flex; justify-content: center; gap: 20px; width: 100%; flex-wrap: wrap;}
+        
+        button { padding: 15px 40px; font-size: 1.1rem; border: none; border-radius: 50px; cursor: pointer; font-family: 'Poppins', sans-serif; font-weight: 600; transition: 0.3s; letter-spacing: 1px; text-transform: uppercase; }
+        
+        #yesBtn { background: #fff; color: #ff5e62; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        #yesBtn:hover { transform: scale(1.05); background: #ff5e62; color: #fff; }
+        #noBtn { background: rgba(255,255,255,0.1); color: #fff; border: 2px solid rgba(255,255,255,0.5); }
+
+        .final-text {
+            font-size: 1.2rem; margin-top: 15px; line-height: 1.5; font-weight: 400;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.8);
+        }
+
+        .hidden { display: none !important; }
+        .fade-in { animation: fadeIn 1s forwards; }
+        .fade-out { animation: fadeOut 1s forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-20px); } }
+
+        /* AJUSTES RESPONSIVOS EXTRA */
+        @media (max-width: 768px) {
+            .glass-container { flex-direction: column !important; height: auto; margin-top: 20px; padding-bottom: 50px; }
+            .layout-reverse { flex-direction: column !important; }
+            .media-box img { max-width: 100%; margin-bottom: 20px; }
+            .text-box { padding: 25px; }
+            
+            /* Ajuste específico para pantallas pequeñas en la pregunta */
+            h1 { font-size: 2.2rem; }
+            #questionScreen img { max-height: 200px; } /* Imagen más chica en celular */
+            .buttons { gap: 15px; }
+            button { padding: 12px 30px; font-size: 1rem; }
+        }
+        
+        /* Para celulares muy bajitos */
+        @media (max-height: 700px) {
+            .carousel-card { height: 95vh; padding: 10px; }
+            .carousel-title { font-size: 2rem; margin-bottom: 10px; }
+            .carousel-viewport { height: 40vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <div id="mainContainer" class="glass-container layout-normal">
+        <div class="panel media-box">
+            <img id="currentGif" src="gif1.gif" alt="Animación">
+        </div>
+        <div class="panel text-box">
+            <div class="typing-text">
+                <span id="typewriterText"></span><span class="cursor"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="carouselScreen" class="hidden">
+        <div class="carousel-card">
+            <h2 class="carousel-title">Nuestros Momentos ✨</h2>
+            <div class="carousel-viewport">
+                <button class="carousel-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                <div class="carousel-track">
+                    <div class="carousel-slide" data-caption="Oww MyShey, cuando me declare en personita, muy nervioso la verdad, pero feliz de verte muy alegre y sonriente ❤️">
+                        <img src="foto1.jpg" alt="Foto 1">
+                    </div>
+                    <div class="carousel-slide" data-caption="Cuando salimos al centro a pasear wiwiwi, y nos tomamos fotito en la tienda de oechsle, muy aestetick jejeje 😎">
+                        <img src="foto2.jpeg" alt="Foto 2">
+                    </div>
+                    <div class="carousel-slide" data-caption="Recuerdas el dia que salimos a la playa, a reflexionar sobre la vida, una de tantas salidas a ver el atardecer juntitos MyShey 🥰">
+                        <img src="foto3.jpeg" alt="Foto 3">
+                    </div>
+                    <div class="carousel-slide" data-caption="Fotitooo de nuestros hermosos ojitos, (imagina que tengamos hijos y hereden nuestros ojitos owww jejeje serian chulos) 🥰">
+                        <img src="foto4.jpeg" alt="Foto 4">
+                    </div>
+                    <div class="carousel-slide" data-caption="La foto cuando nos salio la pose de la serie si la vida te da mandarinas jejeje muy bonitos y tiernos ambos MyShey ❤️">
+                        <img src="foto5.jpeg" alt="Foto 5">
+                    </div>
+                    <div class="carousel-slide" data-caption="Que guapos, que bonitos, pero mas linda mi MyShey, eres tan chula 🥰❤️">
+                        <img src="foto6.jpeg" alt="Foto 6">
+                    </div>
+                    <div class="carousel-slide" data-caption="Fotito iconic, un beso de mucho amor y cariño ❤️">
+                        <img src="foto7.jpeg" alt="Foto 7">
+                    </div>
+                    <div class="carousel-slide" data-caption="Otra fotitooo recreando la escena de si la vida te da mandarinas, muy chulos 🥰">
+                        <img src="foto8.jpeg" alt="Foto 8">
+                    </div>
+                    <div class="carousel-slide" data-caption="Oww cuando fuimos a ver el arbolito de navidad, que emocion, gracias por ver conmigo el arbolito wiwiwi era la primera vez que lo veia MyShey 🎄❤️">
+                        <img src="foto9.jpeg" alt="Foto 9">
+                    </div>
+                    <div class="carousel-slide" data-caption="Esa poseee jejeje, el guapo y la mas guapa, llegando a la navidad de Barranca jejeje 🎄😎">
+                        <img src="foto10.jpeg" alt="Foto 10">
+                    </div>
+                    <div class="carousel-slide" data-caption="Y la ultima fotito que nos tomamos de este semanita, me alegra poder verte MyShey, verte es un regaloou que me llena de emocion, y mas aun verte muy feliz, me retengo mis lagrimitas por verla tan feliz mi MyShey ❤️">
+                        <img src="foto11.jpeg" alt="Foto 11">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="carousel-caption-container">
+                <div class="carousel-caption" id="captionText"></div>
+            </div>
+            <div class="carousel-dots" id="dotsContainer"></div>
+            <button class="continue-btn" id="goToPreQuestionBtn">Continuar... ♡</button>
+        </div>
+    </div>
+
+    <div id="preQuestionScreen" class="glass-container layout-normal hidden">
+        <div class="panel media-box">
+            <img src="gif4.gif" alt="Sorpresa">
+        </div>
+        <div class="panel text-box">
+            <div class="typing-text">
+                <span id="preQuestionTypewriter"></span><span class="cursor"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="questionScreen" class="centered-overlay hidden">
+        <div class="glass-card">
+            <h1>¿Quieres ser mi San Valentín?</h1>
+            <div class="media-box">
+                <img src="gif5.gif" alt="Pregunta">
+            </div>
+            <div class="buttons">
+                <button id="yesBtn">¡Sí, obvio!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="finalScreen" class="centered-overlay hidden">
+        <div class="glass-card">
+             <h1>¡Sabía que dirías que sí! 💘</h1>
+            <div class="media-box">
+                 <img src="gif6.gif" alt="Final Feliz">
+            </div>
+            <p class="final-text">
+                Gracias por todo MyShey, agradezco a Dios por permitirme conocerte y seguir conociéndote, no sabes lo mucho que te quiero y te amoouuu, que Dios nos brinde de sabiduria, paciencia, amor, que nos ayude en este camino, pero antes que eso, amarlo a el y que Dios sea el centro de nuestra relación, que sea el centro en toda nuestra vida."El amor es paciente, es bondadoso. El amor no es envidioso ni presumido ni orgulloso. No se comporta con rudeza, no es egoísta, no se enoja fácilmente, no guarda rencor." esta versiculo cambio en mi cuando reemplazo el amor por tu nombre mi MyShey, mi Noesmis, mi Wonita ❤️.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // --- TEXTOS ---
+        const scenario = [
+            { text: "Hola MyShey, espero hayas dormido bien, y que te hayas levantado de muchos animos jeje ❤️, antes que nada agradecer a Dios por un dia mas de vida. Quería empezar tu día con estas palabras y decirte que pensar en ti siempre me saca una sonrisa, escribir esto porque eres alguien a quien amo mucho ❤️ y merece comenzar el suyo con mucho amor ...", gif: "gif1.gif", layout: "layout-normal" },
+            { text: "Y bueno... aprovechando este momento y de su atención jeje, tenía muchas ganas de preguntarte algo muy muy importante ... una pregunta bomba! pero de amor... ", gif: "gif2.gif", layout: "layout-reverse" },
+            { text: "Antes que te pregunte... quisiera retroceder el tiempo a cuando nosotros nos estábamos conociéndo, cuando nos daba penita al estar juntitos pero poco a poquito fuimos agarrando mas confianza ... qué bonitos recuerdos no MyShey wiwiwi 🥰", gif: "gif3.gif", layout: "layout-normal" }
+        ];
+
+        const preQuestionText = "Ahora si jeje, luego de recordar muchos momentos juntitos, estas lista para la preguntita MyShey wiwiwi.... aunque creo que ya sabes cual es pero es sorpriseee MyShey......";
+
+        let currentStep = 0;
+        const typingSpeed = 45; 
+        const readTime = 2500; 
+
+        // DOM
+        const mainContainer = document.getElementById('mainContainer');
+        const imgElement = document.getElementById('currentGif');
+        const textElement = document.getElementById('typewriterText');
+        const carouselScreen = document.getElementById('carouselScreen');
+        const preQuestionScreen = document.getElementById('preQuestionScreen');
+        const preQuestionTypewriter = document.getElementById('preQuestionTypewriter');
+        const questionScreen = document.getElementById('questionScreen');
+        const finalScreen = document.getElementById('finalScreen');
+
+        // MÚSICA
+        const music = document.getElementById('bgMusic');
+        music.volume = 0.5;
+
+        window.addEventListener('load', () => {
+            createHearts();
+            startScenario();
+            music.play().catch(() => console.log("Click para música"));
+        });
+        document.body.addEventListener('click', () => { if (music.paused) music.play(); }, { once: true });
+        document.body.addEventListener('touchstart', () => { if (music.paused) music.play(); }, { once: true });
+
+        // LOGICA SCENARIO
+        function startScenario() {
+            if (currentStep < scenario.length) {
+                const step = scenario[currentStep];
+                mainContainer.className = `glass-container ${step.layout} fade-in`;
+                imgElement.src = step.gif;
+                textElement.innerHTML = "";
+                typeWriterGeneric(textElement, step.text, () => {
+                    mainContainer.classList.remove('fade-in');
+                    mainContainer.classList.add('fade-out');
+                    setTimeout(() => {
+                        mainContainer.classList.remove('fade-out');
+                        currentStep++;
+                        startScenario();
+                    }, 1000);
+                });
+            } else {
+                mainContainer.style.display = 'none';
+                carouselScreen.classList.remove('hidden');
+                carouselScreen.classList.add('fade-in');
+                initCarousel();
+            }
+        }
+
+        function typeWriterGeneric(element, text, callback) {
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, typingSpeed);
+                } else {
+                    setTimeout(callback, readTime);
+                }
+            }
+            type();
+        }
+
+        // CARRUSEL
+        function initCarousel() {
+            const track = document.querySelector('.carousel-track');
+            const slides = Array.from(track.children);
+            const nextBtn = document.querySelector('.next-btn');
+            const prevBtn = document.querySelector('.prev-btn');
+            const captionText = document.getElementById('captionText');
+            const dotsContainer = document.getElementById('dotsContainer');
+            let currentIndex = 0;
+
+            slides.forEach((slide, index) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (index === 0) dot.classList.add('active');
+                dot.addEventListener('click', () => moveToSlide(index));
+                dotsContainer.appendChild(dot);
+            });
+            const dots = Array.from(dotsContainer.children);
+            updateCaption(0);
+
+            function moveToSlide(targetIndex) {
+                if (targetIndex < 0) targetIndex = slides.length - 1;
+                if (targetIndex >= slides.length) targetIndex = 0;
+                track.style.transform = 'translateX(-' + (targetIndex * 100) + '%)';
+                currentIndex = targetIndex;
+                dots.forEach(d => d.classList.remove('active'));
+                dots[currentIndex].classList.add('active');
+                updateCaption(currentIndex);
+            }
+            function updateCaption(index) {
+                captionText.style.opacity = 0;
+                setTimeout(() => {
+                    captionText.innerText = slides[index].getAttribute('data-caption');
+                    captionText.style.opacity = 1;
+                }, 200);
+            }
+            nextBtn.addEventListener('click', () => moveToSlide(currentIndex + 1));
+            prevBtn.addEventListener('click', () => moveToSlide(currentIndex - 1));
+        }
+
+        document.getElementById('goToPreQuestionBtn').addEventListener('click', () => {
+            carouselScreen.classList.add('fade-out');
+            setTimeout(() => {
+                carouselScreen.style.display = 'none';
+                preQuestionScreen.classList.remove('hidden');
+                preQuestionScreen.classList.add('fade-in');
+                typeWriterGeneric(preQuestionTypewriter, preQuestionText, () => {
+                    preQuestionScreen.classList.remove('fade-in');
+                    preQuestionScreen.classList.add('fade-out');
+                    setTimeout(() => {
+                        preQuestionScreen.style.display = 'none';
+                        questionScreen.classList.remove('hidden');
+                        questionScreen.classList.add('fade-in');
+                        questionScreen.classList.add('active-overlay');
+                    }, 1000);
+                });
+            }, 1000);
+        });
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+
+        yesBtn.addEventListener('click', () => {
+            questionScreen.classList.add('fade-out');
+            setTimeout(() => {
+                questionScreen.style.display = 'none';
+                finalScreen.classList.remove('hidden');
+                finalScreen.classList.add('fade-in');
+                finalScreen.classList.add('active-overlay');
+                createExplosion();
+            }, 1000);
+        });
+
+        const moveButton = () => {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 50; // Margen de seguridad
+            const maxY = window.innerHeight - noBtn.offsetHeight - 50;
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = Math.random() * maxX + 'px';
+            noBtn.style.top = Math.random() * maxY + 'px';
+        };
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton);
+
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            for (let i = 0; i < 50; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+                heart.style.animationDuration = Math.random() * 15 + 10 + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        function createExplosion() {
+            const container = document.getElementById('heartsContainer');
+            for(let i=0; i<80; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = '💖';
+                heart.style.left = '50%'; heart.style.bottom = '50%';
+                heart.style.fontSize = '40px';
+                heart.style.animation = 'floatUp 3s ease-out forwards';
+                heart.style.transform = `translate(${Math.random()*600 - 300}px, ${Math.random()*600 - 300}px)`;
+                container.appendChild(heart);
+            }
+        }
+    </script>
+</body>
+</html>
